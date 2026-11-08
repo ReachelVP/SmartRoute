@@ -13,10 +13,12 @@ export default function NavBar() {
   return (
     <header className="navbar">
       <NavLink to="/" className="navbar__brand">
+        <img src="/images/favicon-app.png" alt="" />
         SmartRoute
       </NavLink>
 
       <nav className="navbar__links">
+        {estaAutenticado && <NavLink to="/">Crear itinerario</NavLink>}
         <NavLink to="/lugares">Lugares</NavLink>
         {estaAutenticado && <NavLink to="/recomendaciones">Recomendaciones</NavLink>}
         {estaAutenticado && <NavLink to="/itinerarios">Mis itinerarios</NavLink>}

@@ -46,8 +46,10 @@ public class LugarV1Controller {
             @RequestParam(required = false) Long provinciaId,
             @RequestParam(required = false) Long categoriaId,
             @RequestParam(required = false) BigDecimal presupuestoMaximo,
+            @RequestParam(required = false) Boolean sinTransportePropio,
             @PageableDefault(size = 20, sort = "nombre") Pageable pageable) {
-        var filtro = LugarSpecifications.conFiltrosOpcionales(provinciaId, categoriaId, presupuestoMaximo, null);
+        var filtro =
+                LugarSpecifications.conFiltrosOpcionales(provinciaId, categoriaId, presupuestoMaximo, sinTransportePropio);
         Page<Lugar> pagina = lugarAdminService.listarPaginado(filtro, pageable);
         return PaginaResponse.from(pagina.map(LugarResponse::from));
     }

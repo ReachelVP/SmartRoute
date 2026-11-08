@@ -1,35 +1,3 @@
-/* Bienvenida (InicioPage) */
-.page {
-  max-width: 640px;
-  margin: 3rem auto;
-  padding: 0 1.5rem;
-  font-family: system-ui, sans-serif;
-  text-align: center;
-}
-
-.page h1 {
-  color: #1b6b4a;
-  margin-bottom: 0.5rem;
-}
-
-.nota-demo {
-  margin-top: 2rem;
-  font-size: 0.85rem;
-  color: #555;
-}
-
-/* Layout general de las páginas con formularios/tablas */
-.container {
-  max-width: 900px;
-  margin: 2rem auto;
-  padding: 0 1.5rem;
-  font-family: system-ui, sans-serif;
-}
-
-.container h1 {
-  color: #1b6b4a;
-}
-
 /* Barra de navegación */
 .navbar {
   display: flex;
@@ -37,61 +5,391 @@
   gap: 1.5rem;
   flex-wrap: wrap;
   padding: 0.75rem 1.5rem;
-  background: #1b6b4a;
-  color: white;
-  font-family: system-ui, sans-serif;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+  font-family: var(--sans);
 }
 
 .navbar__brand {
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--texto);
   text-decoration: none;
+}
+
+.navbar__brand img {
+  height: 28px;
 }
 
 .navbar__links {
   display: flex;
-  gap: 1rem;
+  gap: 1.25rem;
   flex: 1;
   flex-wrap: wrap;
 }
 
 .navbar__links a {
-  color: #d9f2e6;
+  color: var(--texto-secundario);
   text-decoration: none;
   font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .navbar__links a.active,
 .navbar__links a:hover {
-  color: white;
-  text-decoration: underline;
+  color: var(--verde);
 }
 
 .navbar__usuario {
   font-size: 0.85rem;
+  color: var(--texto-secundario);
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.navbar__usuario select {
-  margin-left: 0.25rem;
-}
-
 .navbar__usuario button {
   background: none;
-  border: 1px solid white;
-  color: white;
-  border-radius: 4px;
-  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  border-radius: 8px;
+  padding: 0.35rem 0.8rem;
   cursor: pointer;
   font-size: 0.85rem;
 }
 
 .navbar__usuario a {
-  color: white;
+  color: var(--verde);
   text-decoration: underline;
+}
+
+/* Bienvenida (sin sesión) */
+.page {
+  max-width: 640px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  font-family: var(--sans);
+  text-align: center;
+}
+
+.page h1 {
+  color: var(--verde);
+  margin-bottom: 0.5rem;
+}
+
+.nota-demo {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+/* Layout general de las páginas con formularios/tablas */
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  font-family: var(--sans);
+}
+
+.container h1 {
+  color: var(--texto);
+  font-weight: 800;
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Asistente de creación de itinerario (página de inicio) -- misma identidad visual que la app
+   móvil: tarjeta blanca redondeada centrada, un paso visible a la vez.
+   ------------------------------------------------------------------------------------------- */
+.wizard {
+  max-width: 720px;
+  margin: 2.5rem auto 4rem;
+  padding: 0 1.5rem;
+  font-family: var(--sans);
+}
+
+.wizard-step__nav {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.wizard-step__volver {
+  background: none;
+  border: none;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.wizard-step__titulo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--texto);
+  text-align: center;
+  margin: 0 0 0.4rem;
+}
+
+.wizard-step__subtitulo {
+  font-size: 1rem;
+  color: var(--texto-secundario);
+  text-align: center;
+  margin: 0 0 2rem;
+}
+
+.provincia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.provincia-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+}
+
+.provincia-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 16px;
+  transition: transform 0.15s ease;
+}
+
+.provincia-card:hover img {
+  transform: scale(1.04);
+}
+
+.provincia-card--seleccionada img {
+  outline: 3px solid var(--verde-claro);
+  outline-offset: -3px;
+}
+
+.choice-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.choice-btn {
+  flex: 1;
+  padding: 0.85rem;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+  background: #f0f6f2;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--texto);
+}
+
+.choice-btn--seleccionado {
+  background: #d9f1e3;
+  border: 2px solid var(--verde-claro);
+}
+
+.campo-hora {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  font-weight: 600;
+}
+
+.campo-hora input {
+  padding: 0.6rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: var(--texto);
+}
+
+.budget-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.85rem 0.9rem;
+  margin-bottom: 0.75rem;
+  border-radius: 16px;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--texto);
+  text-align: left;
+}
+
+.budget-option--seleccionado {
+  background: #dff1e8;
+  border-color: var(--verde-claro);
+  color: var(--verde);
+  font-weight: 700;
+}
+
+.wizard-field-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--texto);
+  margin: 1.25rem 0 0.6rem;
+}
+
+.wizard-field-label:first-child {
+  margin-top: 0;
+}
+
+.categoria-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.categoria-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 0.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+  background: linear-gradient(135deg, #f7faf8, #eef4f1);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #354454;
+  cursor: pointer;
+}
+
+.categoria-pill--seleccionada {
+  background: var(--gradiente-activo);
+  border-color: transparent;
+  color: white;
+}
+
+.categoria-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primario {
+  width: 100%;
+  padding: 0.95rem;
+  border: none;
+  border-radius: 14px;
+  background: var(--gradiente-activo);
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primario:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secundario {
+  width: 100%;
+  padding: 0.85rem;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.75rem;
+}
+
+.ruta-stop {
+  display: flex;
+  gap: 0.75rem;
+  border: 1px solid #e3e8ec;
+  border-radius: 16px;
+  padding: 0.9rem;
+  margin-bottom: 0.85rem;
+  align-items: flex-start;
+}
+
+.ruta-stop--almuerzo {
+  background: #fdf6e8;
+  border-style: dashed;
+}
+
+.ruta-stop__icono {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #e6f4ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.ruta-stop__info {
+  flex: 1;
+}
+
+.ruta-stop__nombre {
+  font-weight: 700;
+  color: var(--texto);
+  margin-bottom: 0.3rem;
+}
+
+.ruta-stop__detalle {
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.ruta-stop__detalle input[type='time'] {
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.85rem;
+}
+
+.ruta-stop__quitar {
+  background: none;
+  border: none;
+  color: var(--error);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.ruta-resumen {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 1rem 0;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.ruta-resumen span:last-child {
+  color: var(--verde);
+  font-size: 1.3rem;
 }
 
 /* Formularios */
@@ -105,14 +403,14 @@
 
 .form-row label {
   font-size: 0.9rem;
-  color: #333;
+  color: var(--texto);
 }
 
 .btn {
-  background: #1b6b4a;
+  background: var(--verde);
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 0.5rem 1rem;
   font-size: 0.9rem;
   cursor: pointer;
@@ -125,7 +423,7 @@
 
 .btn--link {
   background: none;
-  color: #b3261e;
+  color: var(--error);
   padding: 0;
   font-size: 0.8rem;
   text-decoration: underline;
@@ -142,13 +440,13 @@
 .tabla th,
 .tabla td {
   text-align: left;
-  padding: 0.5rem;
-  border-bottom: 1px solid #ddd;
+  padding: 0.6rem;
+  border-bottom: 1px solid var(--borde);
 }
 
 .tabla th {
   background: #eef7f1;
-  color: #1b6b4a;
+  color: var(--verde);
 }
 
 .lista-lugares,
@@ -174,17 +472,21 @@
 .status--loading,
 .status--cargando {
   background: #eee;
-  color: #555;
+  color: var(--texto-secundario);
 }
 
 .status--ok {
   background: #e3f7ea;
-  color: #1b6b4a;
+  color: var(--verde);
 }
 
 .status--error {
-  background: #fdecea;
-  color: #b3261e;
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.checkbox--deshabilitado {
+  opacity: 0.4;
 }
 
 /* Paginación */
@@ -214,12 +516,27 @@
   flex-direction: column;
   gap: 0.3rem;
   font-size: 0.9rem;
-  color: #333;
+  color: var(--texto);
 }
 
 .formulario input {
   padding: 0.5rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
   font-size: 1rem;
+}
+
+.formulario button {
+  background: var(--verde);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.formulario button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }

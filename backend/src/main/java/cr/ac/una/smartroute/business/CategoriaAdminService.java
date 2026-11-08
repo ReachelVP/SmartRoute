@@ -3,6 +3,7 @@ package cr.ac.una.smartroute.business;
 import cr.ac.una.smartroute.business.exception.CategoriaInexistenteException;
 import cr.ac.una.smartroute.data.entity.Categoria;
 import cr.ac.una.smartroute.data.repository.CategoriaRepository;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,12 @@ public class CategoriaAdminService {
     @Transactional(readOnly = true)
     public Page<Categoria> listarPaginado(Pageable pageable) {
         return categoriaRepository.findAll(pageable);
+    }
+
+    /** Catálogo completo sin paginar, para selects públicos (p. ej. filtrar lugares por categoría). */
+    @Transactional(readOnly = true)
+    public List<Categoria> listarTodas() {
+        return categoriaRepository.findAll();
     }
 
     @Transactional(readOnly = true)

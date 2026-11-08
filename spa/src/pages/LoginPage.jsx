@@ -17,7 +17,7 @@ export default function LoginPage() {
     setMensajeError('')
     try {
       await iniciarSesion(correo, password)
-      navigate('/itinerarios')
+      navigate('/')
     } catch (error) {
       setEstado('error')
       setMensajeError(error instanceof ApiError ? error.message : 'No se pudo iniciar sesión.')
