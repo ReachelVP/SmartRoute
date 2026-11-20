@@ -50,18 +50,28 @@ class LugarRepositoryIT extends AbstractIntegrationTest {
     }
 
     /**
-     * Consulta de negocio (Specification, 1 de 2). Usa el catálogo sembrado por
-     * V2__datos_semilla.sql: en San José hay Museo Nacional (3000), Teatro Nacional (2000) y
-     * Mercado Central (5000); con presupuesto máximo 4000 solo los dos primeros califican.
+     * Consulta de negocio (Specification, 1 de 2): el filtro de presupuesto debe intersecar con el
+     * de provincia, no reemplazarlo. En vez de fijar un número de filas esperado (frágil: cada
+     * lugar nuevo que se agrega al catálogo de San José en el seed lo rompería, como pasó al
+     * agregar V5__lugares_san_jose.sql), el esperado se calcula filtrando en memoria el mismo
+     * resultado "solo por provincia" -- así la prueba sigue validando que la Specification combina
+     * ambos filtros correctamente, sin importar cuántos lugares tenga el seed.
      */
     @Test
     void conFiltrosOpcionales_combinaProvinciaYPresupuesto() {
-        List<Lugar> resultado = lugarRepository.findAll(
-                LugarSpecifications.conFiltrosOpcionales(1L, null, new BigDecimal("4000.00"), null));
+        BigDecimal presupuestoMaximo = new BigDecimal("4000.00");
+        List<Lugar> soloSanJose =
+                lugarRepository.findAll(LugarSpecifications.conFiltrosOpcionales(1L, null, null, null));
+        long esperados = soloSanJose.stream()
+                .filter(l -> l.getCostoEstimado().compareTo(presupuestoMaximo) <= 0)
+                .count();
 
-        assertEquals(2, resultado.size());
+        List<Lugar> resultado = lugarRepository.findAll(
+                LugarSpecifications.conFiltrosOpcionales(1L, null, presupuestoMaximo, null));
+
+        assertEquals(esperados, resultado.size());
         assertTrue(resultado.stream().allMatch(l -> l.getProvincia().getId().equals(1L)));
-        assertTrue(resultado.stream()
-                .allMatch(l -> l.getCostoEstimado().compareTo(new BigDecimal("4000.00")) <= 0));
+        assertTrue(
+                resultado.stream().allMatch(l -> l.getCostoEstimado().compareTo(presupuestoMaximo) <= 0));
     }
 }
